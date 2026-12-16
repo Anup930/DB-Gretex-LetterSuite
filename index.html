@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gretex LetterSuite — Enterprise Letter Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <!-- SheetJS for .xlsx / .xls bulk import parsing -->
+  <script defer src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <!-- Toast Notifications -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Login View -->
+  <section id="login-view" class="login-screen">
+    <div class="login-layout">
+      <!-- Left Showcase Panel -->
+      <div class="login-showcase" aria-hidden="true">
+        <div class="showcase-glow"></div>
+        <div class="showcase-grid"></div>
+        <div class="showcase-inner">
+          <div class="showcase-brand">
+            <div class="brand-mark brand-mark-lg">GL</div>
+            <div class="showcase-brand-text">
+              <span class="showcase-org">GRETEX GROUP</span>
+              <span class="showcase-product">LetterSuite</span>
+            </div>
+          </div>
+
+          <div class="showcase-hero">
+            <span class="showcase-pill">Enterprise Document Platform</span>
+            <h1 class="showcase-headline">Automated, Compliant Document Intelligence.</h1>
+            <p class="showcase-desc">
+              Unified letter generation, dynamic schema governance, and audit-ready PDF archives built for every Gretex organization.
+            </p>
+          </div>
+
+          <div class="showcase-features">
+            <div class="feature-tile">
+              <div class="feature-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <div>
+                <div class="feature-title">Role-Scoped Governance</div>
+                <div class="feature-sub">Granular HR &amp; Super Admin access controls</div>
+              </div>
+            </div>
+            <div class="feature-tile">
+              <div class="feature-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              </div>
+              <div>
+                <div class="feature-title">Dynamic Template Engine</div>
+                <div class="feature-sub">Instant placeholder mapping &amp; bulk PDF export</div>
+              </div>
+            </div>
+            <div class="feature-tile">
+              <div class="feature-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div>
+                <div class="feature-title">Audit-Ready History</div>
+                <div class="feature-sub">Universal IDs, versioning &amp; Drive sync</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Auth Panel -->
+      <div class="login-panel">
+        <div class="panel-orb panel-orb-1" aria-hidden="true"></div>
+        <div class="panel-orb panel-orb-2" aria-hidden="true"></div>
+        <div class="panel-orb panel-orb-3" aria-hidden="true"></div>
+
+        <div class="login-card">
+          <div class="login-card-accent" aria-hidden="true"></div>
+          <div class="login-mobile-brand">
+            <div class="brand-mark">GL</div>
+            <span class="login-mobile-name">Gretex LetterSuite</span>
+          </div>
+
+          <div class="login-header">
+            <div class="login-status-badge">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Secure Enterprise Portal</span>
+            </div>
+            <h2 class="login-title">Sign in to your workspace</h2>
+            <p class="login-subtitle">Enter your Gretex corporate credentials to continue</p>
+          </div>
+
+          <form id="login-form" class="form-stack" novalidate>
+            <div class="field">
+              <label for="login-email">Corporate Email</label>
+              <div class="input-with-icon">
+                <span class="input-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                </span>
+                <input id="login-email" name="email" type="email" autocomplete="email" placeholder="name@gretex.com" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="login-password">Password</label>
+              <div class="input-with-icon">
+                <span class="input-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </span>
+                <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required />
+                <button id="toggle-password-btn" class="password-toggle" type="button" aria-label="Show password">
+                  Show
+                </button>
+              </div>
+            </div>
+
+            <div id="login-error" class="form-alert hidden" role="alert"></div>
+
+            <button id="login-submit-btn" type="submit" class="btn btn-primary btn-login btn-full">
+              <span>Sign In to LetterSuite</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </form>
+
+          <div class="login-footer">
+            <span class="security-note">Protected by Role-Based Access Control • Gretex Group</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Enterprise App Shell -->
+  <div id="app-shell" class="app-shell hidden">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop hidden"></div>
+
+    <!-- Left Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-header">
+        <div class="brand-mark">GL</div>
+        <div class="brand-copy">
+          <span class="brand-name">Gretex</span>
+          <span class="brand-product">LetterSuite</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group">
+          <span class="nav-group-label">Workspace</span>
+          <button class="nav-item active" data-route="dashboard" type="button">
+            <span class="nav-icon" aria-hidden="true">◫</span>
+            <span>Dashboard</span>
+          </button>
+          <button class="nav-item" data-route="generate" type="button">
+            <span class="nav-icon" aria-hidden="true">✦</span>
+            <span>Generate Letter</span>
+          </button>
+          <button class="nav-item" data-route="records" type="button">
+            <span class="nav-icon" aria-hidden="true">☰</span>
+            <span>Records &amp; History</span>
+          </button>
+          <button class="nav-item" data-route="employees" type="button">
+            <span class="nav-icon" aria-hidden="true">👥</span>
+            <span>Employees</span>
+          </button>
+          <button class="nav-item" data-route="templates" type="button">
+            <span class="nav-icon" aria-hidden="true">◩</span>
+            <span>Templates</span>
+          </button>
+          <button class="nav-item" data-route="analytics" type="button">
+            <span class="nav-icon" aria-hidden="true">◔</span>
+            <span>Analytics</span>
+          </button>
+        </div>
+
+        <div id="admin-nav-group" class="nav-group hidden">
+          <span class="nav-group-label">Super Admin</span>
+          <button class="nav-item" data-route="schema" type="button">
+            <span class="nav-icon" aria-hidden="true">⊞</span>
+            <span>Schema &amp; Columns</span>
+          </button>
+          <button class="nav-item" data-route="orgs-templates" type="button">
+            <span class="nav-icon" aria-hidden="true">◈</span>
+            <span>Orgs &amp; Templates</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-card">
+          <div id="sidebar-avatar" class="user-avatar">U</div>
+          <div class="user-meta">
+            <div id="sidebar-user-name" class="user-name">User</div>
+            <span id="sidebar-role-badge" class="role-badge">HR</span>
+          </div>
+        </div>
+        <button id="logout-btn" class="btn btn-ghost btn-full" type="button">
+          Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="main-column">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobile-menu-btn" class="icon-btn mobile-only" type="button" aria-label="Toggle navigation">
+            ☰
+          </button>
+          <div>
+            <h2 id="page-title" class="page-title">Dashboard</h2>
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <div class="org-switcher-wrap">
+            <label for="org-switcher" class="sr-only">Organization</label>
+            <select id="org-switcher" class="select-compact" aria-label="Organization Switcher">
+              <option value="ALL">All Orgs</option>
+            </select>
+          </div>
+
+          <div class="search-wrap">
+            <label for="global-search" class="sr-only">Quick Search</label>
+            <input
+              id="global-search"
+              type="search"
+              class="search-input"
+              placeholder="Search UID, Emp_ID, Name, File ID…"
+            />
+          </div>
+
+          <button id="open-logs-btn" class="logs-pill-btn" type="button" title="View Activity Logs">
+            <span>Logs</span>
+            <span id="logs-count-badge" class="logs-count-badge hidden">0</span>
+          </button>
+
+          <div class="topbar-user" title="Signed-in user">
+            <span id="topbar-user-email" class="topbar-email"></span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Dynamic Page Container -->
+      <main id="page-content" class="page-content"></main>
+    </div>
+  </div>
+
+  <!-- Native Modal Dialog for PDF Preview / Details -->
+  <dialog id="app-modal" class="app-modal">
+    <div class="modal-header">
+      <h3 id="modal-title" class="modal-title">Details</h3>
+      <button id="modal-close-btn" class="icon-btn" type="button" aria-label="Close modal">✕</button>
+    </div>
+    <div id="modal-body" class="modal-body"></div>
+  </dialog>
+</body>
+</html>
