@@ -71,7 +71,8 @@ export async function renderRecords(container) {
             genBtn.disabled = true;
             genBtn.textContent = 'Working…';
             clearNode(liveLogHost);
-            const liveLog = createLiveLogWidget(`${rec.PDF_URL ? 'Regenerating' : 'Generating'} ${rec.UID}`);
+            const label = empId !== '—' ? empId : displayName;
+            const liveLog = createLiveLogWidget(`${rec.PDF_URL ? 'Regenerating' : 'Generating'} ${label}`);
             liveLogHost.appendChild(liveLog.element);
             liveLog.addStep(`Working on ${rec._letterType.replace(/_/g, ' ')} for ${displayName}…`, 'running');
             const timer = setTimeout(() => {
@@ -89,7 +90,7 @@ export async function renderRecords(container) {
               if (!item || !item.ok) throw new Error(item?.error || 'Generation failed.');
               liveLog.markStepDone(null, `PDF exported to Google Drive (v${item.version}).`);
               liveLog.finishSuccess(
-                `Letter ${rec.UID} created successfully!`,
+                `Letter for ${label} created successfully!`,
                 el('a', {
                   href: item.pdfUrl,
                   target: '_blank',
@@ -98,7 +99,7 @@ export async function renderRecords(container) {
                   textContent: 'Open PDF'
                 })
               );
-              showToast(`Letter ${rec.UID} (${item.status}) ready!`, 'success');
+              showToast(`Letter for ${label} (${item.status}) ready!`, 'success');
               await loadTable();
             } catch (err) {
               clearTimeout(timer);
@@ -129,11 +130,10 @@ export async function renderRecords(container) {
 
         tbody.appendChild(
           el('tr', {}, [
-            el('td', { className: 'mono', textContent: rec.UID || '' }),
+            el('td', { className: 'mono', textContent: empId }),
             el('td', { textContent: rec.Org_Code || '' }),
             el('td', { textContent: rec._letterType || '' }),
             el('td', { textContent: displayName }),
-            el('td', { className: 'mono', textContent: empId }),
             el('td', {}, [statusPill(rec.Status)]),
             el('td', { textContent: `v${rec.Version || 0}` }),
             el('td', { textContent: formatDisplayDate(rec.Generated_At) }),
@@ -153,11 +153,10 @@ export async function renderRecords(container) {
           el('table', { className: 'data-table' }, [
             el('thead', {}, [
               el('tr', {}, [
-                el('th', { textContent: 'UID' }),
+                el('th', { textContent: 'Emp ID' }),
                 el('th', { textContent: 'Org' }),
                 el('th', { textContent: 'Letter Type' }),
                 el('th', { textContent: 'Recipient' }),
-                el('th', { textContent: 'Emp ID' }),
                 el('th', { textContent: 'Status' }),
                 el('th', { textContent: 'Ver' }),
                 el('th', { textContent: 'Generated' }),
@@ -208,7 +207,7 @@ function openRecordDetailsModal(rec) {
 
   const tbody = el('tbody');
   Object.entries(rec).forEach(([k, v]) => {
-    if (k.startsWith('_')) return;
+    if (k.startsWith('_') || k === 'UID') return;
     tbody.appendChild(
       el('tr', {}, [
         el('th', { textContent: k }),
@@ -223,5 +222,6 @@ function openRecordDetailsModal(rec) {
     ])
   );
 
-  openModal(`Record ${rec.UID} (${rec._letterType})`, list);
+  const label = getRecordEmpId(rec) || getRecordDisplayName(rec) || rec._letterType;
+  openModal(`${label} (${rec._letterType})`, list);
 }

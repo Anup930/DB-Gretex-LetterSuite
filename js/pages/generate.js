@@ -158,11 +158,12 @@ export async function renderGenerate(container) {
         });
 
         const uid = createdRes.created[0].uid;
-        liveLog.markStepDone(null, `Record ${uid} saved to ${createdRes.sheetTabName}.`);
+        const empLabel = row.Emp_ID || row.Employee_ID || row.Full_Name || row.Employee_Name || row.Name || 'record';
+        liveLog.markStepDone(null, `Record for ${empLabel} saved to ${createdRes.sheetTabName}.`);
 
         if (!generateNow) {
-          liveLog.finishSuccess(`Record ${uid} saved successfully (Status: Pending).`);
-          showToast(`Saved record ${uid} as Pending.`, 'success');
+          liveLog.finishSuccess(`Record for ${empLabel} saved successfully (Status: Pending).`);
+          showToast(`Saved record for ${empLabel} as Pending.`, 'success');
           form.reset();
           return;
         }
@@ -186,7 +187,7 @@ export async function renderGenerate(container) {
 
         liveLog.markStepDone(null, `PDF exported & saved to Google Drive (v${item.version}).`);
         liveLog.finishSuccess(
-          `Letter ${uid} created successfully!`,
+          `Letter for ${empLabel} created successfully!`,
           el('a', {
             href: item.pdfUrl,
             target: '_blank',
@@ -195,7 +196,7 @@ export async function renderGenerate(container) {
             textContent: 'Open / Download PDF'
           })
         );
-        showToast(`Letter ${uid} created successfully!`, 'success');
+        showToast(`Letter for ${empLabel} created successfully!`, 'success');
         form.reset();
       } catch (err) {
         liveLog.finishError(err.message);

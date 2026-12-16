@@ -134,7 +134,8 @@ export async function renderEmployees(container, navigateTo) {
             btn.disabled = true;
             btn.textContent = 'Working…';
             clearNode(empLogHost);
-            const liveLog = createLiveLogWidget(`${file.PDF_URL ? 'Regenerating' : 'Generating'} ${file.UID}`);
+            const label = getRecordEmpId(file) || emp.name;
+            const liveLog = createLiveLogWidget(`${file.PDF_URL ? 'Regenerating' : 'Generating'} ${label}`);
             empLogHost.appendChild(liveLog.element);
             liveLog.addStep(`Working on ${(file._letterType || 'Letter').replace(/_/g, ' ')} for ${emp.name}…`, 'running');
             const timer = setTimeout(() => {
@@ -150,8 +151,8 @@ export async function renderEmployees(container, navigateTo) {
               clearTimeout(timer);
               const item = res.results[0];
               if (!item || !item.ok) throw new Error(item?.error || 'Generation failed');
-              liveLog.finishSuccess(`Letter ${file.UID} created successfully!`);
-              showToast(`Letter ${file.UID} (${item.status}) ready!`, 'success');
+              liveLog.finishSuccess(`Letter for ${label} created successfully!`);
+              showToast(`Letter for ${label} (${item.status}) ready!`, 'success');
               await renderEmployees(container, navigateTo);
             } catch (err) {
               clearTimeout(timer);
@@ -172,7 +173,7 @@ export async function renderEmployees(container, navigateTo) {
 
         tbody.appendChild(
           el('tr', {}, [
-            el('td', { className: 'mono', textContent: file.UID || '' }),
+            el('td', { className: 'mono', textContent: getRecordEmpId(file) || '—' }),
             el('td', { textContent: (file._letterType || 'Letter').replace(/_/g, ' ') }),
             el('td', {}, [statusPill(file.Status)]),
             el('td', { className: 'mono', textContent: `v${file.Version || 0}` }),
@@ -202,7 +203,7 @@ export async function renderEmployees(container, navigateTo) {
           el('table', { className: 'data-table' }, [
             el('thead', {}, [
               el('tr', {}, [
-                el('th', { textContent: 'UID' }),
+                el('th', { textContent: 'Emp ID' }),
                 el('th', { textContent: 'Letter Type' }),
                 el('th', { textContent: 'Status' }),
                 el('th', { textContent: 'Version' }),
@@ -347,7 +348,7 @@ function openFileDetailsModal(rec) {
   }
   const tbody = el('tbody');
   Object.entries(rec).forEach(([k, v]) => {
-    if (k.startsWith('_')) return;
+    if (k.startsWith('_') || k === 'UID') return;
     tbody.appendChild(
       el('tr', {}, [
         el('th', { textContent: k }),
@@ -356,5 +357,6 @@ function openFileDetailsModal(rec) {
     );
   });
   list.appendChild(el('div', { className: 'table-wrap' }, [el('table', { className: 'data-table' }, [tbody])]));
-  openModal(`${rec.UID} — ${(rec._letterType || '').replace(/_/g, ' ')}`, list);
+  const label = getRecordEmpId(rec) || getRecordDisplayName(rec) || 'Employee';
+  openModal(`${label} — ${(rec._letterType || '').replace(/_/g, ' ')}`, list);
 }

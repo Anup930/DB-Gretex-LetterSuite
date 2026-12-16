@@ -84,11 +84,10 @@ export async function renderDashboard(container, navigateTo) {
 
         tbody.appendChild(
           el('tr', {}, [
-            el('td', { className: 'mono', textContent: rec.UID || '' }),
+            el('td', { className: 'mono', textContent: empId }),
             el('td', { textContent: rec.Org_Code || '' }),
             el('td', { textContent: rec._letterType || '' }),
             el('td', { textContent: displayName }),
-            el('td', { className: 'mono', textContent: empId }),
             el('td', {}, [statusPill(rec.Status)]),
             el('td', { textContent: formatDisplayDate(rec.Generated_At) }),
             el('td', {}, [pdfAction])
@@ -100,11 +99,10 @@ export async function renderDashboard(container, navigateTo) {
         el('table', { className: 'data-table' }, [
           el('thead', {}, [
             el('tr', {}, [
-              el('th', { textContent: 'UID' }),
+              el('th', { textContent: 'Emp ID' }),
               el('th', { textContent: 'Org' }),
               el('th', { textContent: 'Letter Type' }),
               el('th', { textContent: 'Recipient' }),
-              el('th', { textContent: 'Emp ID' }),
               el('th', { textContent: 'Status' }),
               el('th', { textContent: 'Generated' }),
               el('th', { textContent: 'Document' })
